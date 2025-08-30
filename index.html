@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TR Exclusivo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <a href="index.html"><img src="images/logo.jpg" alt="TR Exclusivo"></a>
+    </div>
+
+    <div class="carrito-icono">
+      <a href="carrito.html" class="icono-carrito">🛒
+        <span id="contador-carrito" class="contador-badge">0</span>
+      </a>
+    </div>
+
+    <div class="menu-container">
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+      <nav id="mobile-menu" class="hidden">
+        <ul>
+          <li><a href="categorias/calzado.html">CALZADO</a></li>
+          <li><a href="categorias/remeras.html">REMERAS</a></li>
+          <li><a href="categorias/camperas.html">CAMPERAS</a></li>
+          <li><a href="categorias/buzos.html">BUZOS</a></li>
+          <li><a href="categorias/pantalones.html">PANTALONES</a></li>
+          <li><a href="categorias/medias.html">MEDIAS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <style>
+    .header-container { display: flex; align-items: center; justify-content: space-between; padding: 10px 15px; background-color: #000; color: #fff; position: relative; }
+    .logo img { height: 50px; object-fit: contain; }
+    .carrito-icono { text-align: center; flex: 1; }
+    .icono-carrito { position: relative; font-size: 24px; color: #fff; text-decoration: none; }
+    .contador-badge { position: absolute; top: -8px; right: -8px; background-color: red; color: white; font-size: 12px; font-weight: bold; border-radius: 50%; padding: 2px 6px; }
+    .menu-container { text-align: right; }
+    .menu-toggle { font-size: 28px; cursor: pointer; }
+    #mobile-menu { position: absolute; top: 60px; right: 15px; background: #000; border-radius: 8px; flex-direction: column; }
+    #mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+    #mobile-menu ul li a { text-decoration: none; display: block; padding: 8px; color: #fff; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      .header-container { flex-wrap: wrap; justify-content: space-between; }
+      .carrito-icono { order: 2; margin: 10px 0; }
+      .menu-container { order: 3; }
+      .logo { order: 1; }
+    }
+    /* --- ESTILOS ELEGIDOS PARA TÍ*/
+    .producto { width: 200px; flex: 0 0 auto; margin-right: 15px; text-align: center; }
+    .producto img { width: 100%; border-radius: 10px; height: 250px; object-fit: cover; }
+    .carousel { display: flex; overflow-x: auto; scroll-behavior: smooth; }
+    .carousel::-webkit-scrollbar { display: none; }
+  </style>
+</header>
+
+<!-- PORTADA -->
+<section class="portada">
+  <img src="images/flayer1.jpg" alt="Imagen portada" />
+  <img src="images/frase1.jpg" alt="Imagen Estática 1" />
+</section>
+<!-- DESTACADOS -->
+<section class="destacados">
+  <h2>Elegidos para ti</h2>
+
+  <div class="categoria-selector-flechas">
+    <div class="tabs">
+      <button class="tab active" data-categoria="calzado">Calzado</button>
+      <button class="tab" data-categoria="vestuario">Vestuario</button>
+      <div class="underline"></div>
+    </div>
+
+    <div class="flechas">
+      <button class="carousel-btn-square prev" onclick="scrollCarouselVisible(-1)">‹</button>
+      <button class="carousel-btn-square next" onclick="scrollCarouselVisible(1)">›</button>
+    </div>
+  </div>
+
+  <div class="carousel-container elegidos-carousel" id="calzado-carousel">
+    <div class="carousel">
+      <div class="producto"><a href="https://tu-link1.com"><img src="images/nike90NEGRASA.jpg" alt="Producto 1"></a><p>Zapatillas Urbanas</p></div>
+      <div class="producto"><a href="https://tu-link2.com"><img src="images/Nike97futurabeigeA.jpg" alt="Producto 2"></a><p>Botines Cuero</p></div>
+      <div class="producto"><a href="https://tu-link3.com"><img src="images/Nike97futuraplateadaA.jpg" alt="Producto 3"></a><p>Sandalias</p></div>
+      <div class="producto"><a href="https://tu-link4.com"><img src="images/calzado4.jpg" alt="Producto 4"></a><p>Zapatillas Running</p></div>
+    </div>
+  </div>
+
+  <div class="carousel-container elegidos-carousel hidden" id="vestuario-carousel">
+    <div class="carousel">
+      <div class="producto"><a href="https://tu-link5.com"><img src="images/vestuario1.jpg" alt="Producto 5"></a><p>Buzo Oversize</p></div>
+      <div class="producto"><a href="https://tu-link6.com"><img src="images/vestuario2.jpg" alt="Producto 6"></a><p>Remera Estampada</p></div>
+      <div class="producto"><a href="https://tu-link7.com"><img src="images/vestuario3.jpg" alt="Producto 7"></a><p>Pantalón Cargo</p></div>
+      <div class="producto"><a href="https://tu-link8.com"><img src="images/vestuario4.jpg" alt="Producto 8"></a><p>Campera Inflable</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAYER GRANDE -->
+<section class="flayer-grande">
+  <img src="images/outfit.jpg" alt="Flayer Promocional Grande">
+</section>
+
+<!-- CATEGORÍAS -->
+<section class="categorias">
+  <div class="categorias-grid">
+    <a href="categorias/calzado.html" class="categoria-card"><img src="images/calzado.jpg" alt="Calzado"></a>
+    <a href="categorias/remeras.html" class="categoria-card"><img src="images/remeras.jpg" alt="Remeras"></a>
+    <a href="categorias/buzos.html" class="categoria-card"><img src="images/buzos.jpg" alt="Buzos"></a>
+    <a href="categorias/medias.html" class="categoria-card"><img src="images/medias.jpg" alt="Medias"></a>
+    <a href="categorias/pantalones.html" class="categoria-card"><img src="images/pantalones.jpg" alt="Pantalones"></a>
+  </div>
+</section>
+
+<section class="flayer-grande">
+  <img src="images/ubimagen.jpg" alt="Flayer Promocional Grande">
+</section>
+
+<!-- Carrito flotante -->
+<div id="carrito" class="carrito-flotante">
+  <h3>Carrito (<span id="contador-carrito">0</span>)</h3>
+  <ul id="lista-carrito"></ul>
+</div>
+
+<!-- BLOQUE JS -->
+<script>
+  // MENÚ HAMBURGUESA
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  // TABS + UNDERLINE
+  const tabs = document.querySelectorAll('.tab');
+  const underline = document.querySelector('.underline');
+  const carousels = {
+    calzado: document.getElementById('calzado-carousel'),
+    vestuario: document.getElementById('vestuario-carousel'),
+  };
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      Object.values(carousels).forEach(c => c.classList.add('hidden'));
+      carousels[tab.dataset.categoria].classList.remove('hidden');
+      underline.style.left = tab.offsetLeft + 'px';
+      underline.style.width = tab.offsetWidth + 'px';
+    });
+  });
+
+  window.addEventListener('load', () => {
+    const activeTab = document.querySelector('.tab.active');
+    underline.style.left = activeTab.offsetLeft + 'px';
+    underline.style.width = activeTab.offsetWidth + 'px';
+  });
+
+  // CARRUSEL FLECHAS
+  function scrollCarouselVisible(direction = 1) {
+    const activeTab = document.querySelector('.tab.active').dataset.categoria;
+    const carousel = document.getElementById(`${activeTab}-carousel`).querySelector('.carousel');
+    carousel.scrollBy({ left: 300 * direction, behavior: 'smooth' });
+  }
+  window.scrollCarouselVisible = scrollCarouselVisible;
+</script>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <p>© 2025 TR Exclusivo. Todos los derechos reservados.</p>
+    <p>Desarrollado por Camila Rivera Lawreniuk | <a href="mailto:haiquellawreniuk@gmail.com">haiquellawreniuk@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

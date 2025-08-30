@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    h2, h3 {
+      color: #ff0000;
+    }
+    #panel-section {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #111;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255,0,0,0.5);
+    }
+    input, select, button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+    }
+    input, select {
+      background: #222;
+      color: #fff;
+    }
+    button {
+      background: #ff0000;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #cc0000;
+    }
+    #productos-lista {
+      margin-top: 20px;
+    }
+    .producto-item {
+      background: #111;
+      border: 1px solid #333;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .talles-stock {
+      display: flex;
+      gap: 10px;
+      margin-top: 5px;
+    }
+    .talles-stock input {
+      width: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="panel-section">
+    <h2>Panel de Administración</h2>
+    <button id="logoutBtn">Cerrar sesión</button>
+
+    <h3>Agregar Producto</h3>
+    <input type="text" id="nombre" placeholder="Nombre del producto">
+    <input type="number" id="precio" placeholder="Precio">
+    <select id="categoria">
+      <option value="calzado">Calzado</option>
+      <option value="remeras">Remeras</option>
+      <option value="pantalones">Pantalones</option>
+      <option value="medias">Medias</option>
+      <option value="buzos">Buzos</option>
+    </select>
+    <select id="marca">
+      <option value="Adidas">Adidas</option>
+      <option value="Nike">Nike</option>
+      <option value="Vans">Vans</option>
+      <option value="Ogiy">Ogiy</option>
+      <option value="DC">DC</option>
+    </select>
+    <input type="text" id="imagen" placeholder="URL de imagen">
+
+    <h4>Agregar Talle y Stock</h4>
+    <div id="talles-container"></div>
+    <button id="agregar-talle-btn">Agregar Talle</button>
+
+    <button id="agregarBtn">Agregar Producto</button>
+
+    <h3>Productos Existentes</h3>
+    <div id="productos-lista"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

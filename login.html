@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TR Exclusivo</title>
+  <style>
+    body { background-color: #000; color: #fff; font-family: Arial; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+    #login-box { background-color:#111; padding:30px; border-radius:10px; width:300px; box-shadow:0 0 10px rgba(255,0,0,0.5); }
+    h2 { text-align:center; color:#ff0000; }
+    input { width:100%; margin:10px 0; padding:10px; border-radius:5px; border:none; background:#222; color:#fff; }
+    button { width:100%; padding:10px; border:none; border-radius:5px; background:#ff0000; color:#fff; font-weight:bold; cursor:pointer; transition:.3s; }
+    button:hover { background:#cc0000; }
+    #error-msg { color:red; display:none; text-align:center; margin-top:10px; }
+  </style>
+</head>
+<body>
+
+<div id="login-box">
+  <h2>Iniciar Sesión</h2>
+  <input type="email" id="email" placeholder="Correo electrónico">
+  <input type="password" id="password" placeholder="Contraseña">
+  <button id="loginBtn" type="button">Ingresar</button>
+  <p id="error-msg">❌ Correo o contraseña incorrectos</p>
+</div>
+
+<!-- Firebase v10 modular -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvH_BLnhxc9sjG57j0lDc5JQFDwBEWwwU",
+    authDomain: "trexclusivo-5fdb3.firebaseapp.com",
+    projectId: "trexclusivo-5fdb3",
+    storageBucket: "trexclusivo-5fdb3.firebasestorage.app",
+    messagingSenderId: "875491191784",
+    appId: "1:875491191784:web:e9d6791fe1f4b4a0a0125d",
+    measurementId: "G-Y75C7XKSDV"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const loginBtn = document.getElementById("loginBtn");
+  const errorMsg = document.getElementById("error-msg");
+
+  loginBtn.addEventListener("click", async () => {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    errorMsg.style.display = "none";
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      window.location.href = "panel.html"; // si todo OK
+    } catch (error) {
+      errorMsg.style.display = "block";
+      console.error("Error login:", error.message);
+    }
+  });
+</script>
+
+</body>
+</html>

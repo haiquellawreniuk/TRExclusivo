@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrito - TR Exclusivo</title>
+  <link rel="stylesheet" href="../style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* Contador sobre el carrito */
+    .icono-carrito {
+      position: relative;
+      display: inline-block;
+      font-size: 24px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contador-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 2px 6px;
+    }
+
+    /* Lista de productos como tarjetas */
+    .lista-carrito {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .tarjeta-producto {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 15px;
+      background-color: #f6f6f6;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      color: #000;
+    }
+
+    .tarjeta-producto div.info-producto {
+      display: flex;
+      flex-direction: column;
+      margin-left: 15px;
+    }
+
+    .tarjeta-producto div.info-producto span {
+      margin-bottom: 4px;
+    }
+
+    .tarjeta-producto img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .btn-eliminar {
+      background-color: #b90504;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-eliminar:hover {
+      background-color: #990100;
+    }
+
+    .total-carrito {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #000;
+    }
+
+    /* Responsive móvil */
+    @media (max-width: 600px) {
+      .tarjeta-producto {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .tarjeta-producto div.info-producto {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <!-- Logo -->
+    <div class="logo">
+      <a href="../index.html">
+        <img src="../images/logo.jpg" alt="TR Exclusivo">
+      </a>
+    </div>
+
+    <!-- Carrito -->
+    <div class="carrito-icono">
+      <a href="../carrito.html" class="icono-carrito">
+        🛒
+        <span id="contador-carrito" class="contador-badge">0</span>
+      </a>
+    </div>
+
+    <!-- Menú -->
+    <div class="menu-container">
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+      <nav id="mobile-menu" class="hidden">
+        <ul>
+          <li><a href="../categorias/calzado.html">CALZADO</a></li>
+          <li><a href="../categorias/remeras.html">REMERAS</a></li>
+          <li><a href="../categorias/camperas.html">CAMPERAS</a></li>
+          <li><a href="../categorias/buzos.html">BUZOS</a></li>
+          <li><a href="../categorias/pantalones.html">PANTALONES</a></li>
+          <li><a href="../categorias/medias.html">MEDIAS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <style>
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 15px;
+      background-color: #000;
+      color: #fff;
+      position: relative;
+    }
+
+    /* Logo */
+    .logo img {
+      height: 50px;
+      object-fit: contain;
+    }
+
+    /* Carrito */
+    .carrito-icono {
+      text-align: center;
+      flex: 1;
+    }
+
+    .icono-carrito {
+      position: relative;
+      font-size: 24px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .contador-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 2px 6px;
+    }
+
+    /* Menú */
+    .menu-container {
+      text-align: right;
+    }
+
+    .menu-toggle {
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #mobile-menu {
+      position: absolute;
+      top: 60px;
+      right: 15px;
+      background: #000;
+      border-radius: 8px;
+      display: none;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    #mobile-menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #mobile-menu ul li a {
+      text-decoration: none;
+      display: block;
+      padding: 8px;
+      color: #fff;
+    }
+
+    /* Responsive: todo en una fila */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .carrito-icono {
+        order: 2;
+        margin: 10px 0;
+      }
+
+      .menu-container {
+        order: 3;
+      }
+
+      .logo {
+        order: 1;
+      }
+    }
+  </style>
+
+  <script>
+    // Menú hamburguesa
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.style.display = (mobileMenu.style.display === "flex") ? "none" : "flex";
+    });
+  </script>
+</header>
+
+
+<main>
+  <h1>Mi Carrito</h1>
+  <div id="lista-carrito" class="lista-carrito"></div>
+  <p class="total-carrito">Total de productos: <span id="total-productos">0</span></p>
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>© 2025 TR Exclusivo. Todos los derechos reservados.</p>
+    <p>Desarrollado por Camila Rivera Lawreniuk | <a href="mailto:haiquellawreniuk@gmail.com">haiquellawreniuk@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  // Inicializar carrito desde localStorage
+  let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+  function guardarCarrito() {
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+  }
+
+  function actualizarCarrito() {
+    const lista = document.getElementById('lista-carrito');
+    const contadorIcono = document.getElementById('contador-icono');
+    const totalProductos = document.getElementById('total-productos');
+
+    if(lista){
+      lista.innerHTML = '';
+      carrito.forEach((producto, index) => {
+        const div = document.createElement('div');
+        div.classList.add('tarjeta-producto');
+
+        const img = document.createElement('img');
+        img.src = producto.imagen || '../images/logo.jpg';
+        img.alt = producto.nombre;
+
+        const infoDiv = document.createElement('div');
+        infoDiv.classList.add('info-producto');
+        infoDiv.innerHTML = `
+          <span><strong>${producto.nombre}</strong></span>
+          <span>Precio: $${producto.precio}</span>
+          <span>Talle: ${producto.talle}</span>
+          <span>Cantidad: ${producto.cantidad}</span>
+        `;
+
+        const btnEliminar = document.createElement('button');
+        btnEliminar.textContent = 'X';
+        btnEliminar.classList.add('btn-eliminar');
+        btnEliminar.addEventListener('click', () => {
+          carrito.splice(index, 1);
+          guardarCarrito();
+          actualizarCarrito();
+        });
+
+        div.appendChild(img);
+        div.appendChild(infoDiv);
+        div.appendChild(btnEliminar);
+        lista.appendChild(div);
+      });
+    }
+
+    const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+    if(contadorIcono) contadorIcono.textContent = totalItems;
+    if(totalProductos) totalProductos.textContent = totalItems;
+  }
+
+  document.addEventListener('DOMContentLoaded', actualizarCarrito);
+</script>
+
+
+
+
+
+ <script type="module">
+    import { supabase } from "./js/supabase.js";
+
+    // traer productos de la tabla
+    const { data, error } = await supabase
+      .from("productos")
+      .select("*");
+
+    if (error) {
+      console.error("Error trayendo productos:", error);
+    } else {
+      console.log("Productos desde Supabase:", data);
+    }
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
