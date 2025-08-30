@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nike 97 Futura Beige - TR Exclusivo</title>
+  <link rel="stylesheet" href="../style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+
+<header>
+  <div class="header-container">
+    <!-- Logo -->
+    <div class="logo">
+      <a href="../index.html">
+        <img src="../images/logo.jpg" alt="TR Exclusivo">
+      </a>
+    </div>
+
+    <!-- Carrito -->
+    <div class="carrito-icono">
+      <a href="../carrito.html" class="icono-carrito">
+        🛒
+        <span id="contador-carrito" class="contador-badge">0</span>
+      </a>
+    </div>
+
+    <!-- Menú -->
+    <div class="menu-container">
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+      <nav id="mobile-menu" class="hidden">
+        <ul>
+          <li><a href="../categorias/calzado.html">CALZADO</a></li>
+          <li><a href="../categorias/remeras.html">REMERAS</a></li>
+          <li><a href="../categorias/camperas.html">CAMPERAS</a></li>
+          <li><a href="../categorias/buzos.html">BUZOS</a></li>
+          <li><a href="../categorias/pantalones.html">PANTALONES</a></li>
+          <li><a href="../categorias/medias.html">MEDIAS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <style>
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 15px;
+      background-color: #000;
+      color: #fff;
+      position: relative;
+    }
+
+    /* Logo */
+    .logo img {
+      height: 50px;
+      object-fit: contain;
+    }
+
+    /* Carrito */
+    .carrito-icono {
+      text-align: center;
+      flex: 1;
+    }
+
+    .icono-carrito {
+      position: relative;
+      font-size: 24px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .contador-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 2px 6px;
+    }
+
+    /* Menú */
+    .menu-container {
+      text-align: right;
+    }
+
+    .menu-toggle {
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #mobile-menu {
+      position: absolute;
+      top: 60px;
+      right: 15px;
+      background: #000;
+      border-radius: 8px;
+      display: none;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    #mobile-menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #mobile-menu ul li a {
+      text-decoration: none;
+      display: block;
+      padding: 8px;
+      color: #fff;
+    }
+
+    /* Responsive: todo en una fila */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .carrito-icono {
+        order: 2;
+        margin: 10px 0;
+      }
+
+      .menu-container {
+        order: 3;
+      }
+
+      .logo {
+        order: 1;
+      }
+    }
+  </style>
+
+  <script>
+    // Menú hamburguesa
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.style.display = (mobileMenu.style.display === "flex") ? "none" : "flex";
+    });
+  </script>
+</header>
+
+
+
+
+
+
+
+
+
+
+  
+
+<main>
+  <section class="producto-individual">
+    <div class="producto-imagenes">
+      <img id="imagen-principal" src="../images/Nike97futurabeigeA.jpg" alt="Nike 97 Futura Beige">
+      <div class="galeria">
+        <img src="../images/Nike97futurabeigeA.jpg" alt="Producto" onclick="cambiarImagen(this)">
+        <img src="../images/Nike97futurabeigeB.jpg" alt="Producto" onclick="cambiarImagen(this)">
+        <img src="../images/Nike97futurabeigeC.jpg" alt="Producto" onclick="cambiarImagen(this)">
+        <img src="../images/Nike97futurabeigeD.jpg" alt="Producto" onclick="cambiarImagen(this)">
+      </div>
+    </div>
+
+    <div class="producto-info">
+      <h1>Nike 97 Futura Beige</h1>
+      <p class="precio">$42.990</p>
+      <p class="descripcion">
+        Zapatillas Nike 97 Futura Beige. Detalles de diseño, materiales de alta calidad y estilo único.
+      </p>
+
+      <label for="talle">Talle:</label>
+      <select id="talle"></select>
+
+      <label for="cantidad">Cantidad:</label>
+      <input type="number" id="cantidad" value="1" min="1">
+
+      <button id="btn-carrito" class="btn-carrito">Agregar al carrito</button>
+    </div>
+  </section>
+</main>
+
+<script src="../JS/producto.js"></script>
+<script src="../JS/carrito.js"></script>
+
+
+
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2025 TR Exclusivo. Todos los derechos reservados.</p>
+      <p>Desarrollado por Camila Rivera Lawreniuk | <a href="mailto:haiquellawreniuk@gmail.com">haiquellawreniuk@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script src="/JS/producto.js"></script>
+
+
+
+
+
+
+
+
+ <script type="module">
+    import { supabase } from "./js/supabase.js";
+
+    // traer productos de la tabla
+    const { data, error } = await supabase
+      .from("productos")
+      .select("*");
+
+    if (error) {
+      console.error("Error trayendo productos:", error);
+    } else {
+      console.log("Productos desde Supabase:", data);
+    }
+  </script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

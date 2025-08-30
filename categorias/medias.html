@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TR Exclusivo</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <a href="../index.html">
+        <img src="../images/logo.jpg" alt="TR Exclusivo" />
+      </a>
+    </div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+  </div>
+  <nav id="mobile-menu" class="hidden">
+    <ul>
+      <li><a href="calzado.html">CALZADO</a></li>
+      <li><a href="remeras.html">REMERAS</a></li>
+      <li><a href="camperas.html">CAMPERAS</a></li>
+      <li><a href="buzos.html">BUZOS</a></li>
+      <li><a href="pantalones.html">PANTALONES</a></li>
+      <li><a href="medias.html">MEDIAS</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+  <main>
+    <h2 class="titulo-seccion">MEDIAS</h2>
+    <section class="productos-grid">
+      <!-- Productos de ejemplo -->
+      <a href="producto.html" class="producto">
+        <img src="/Images/Nike97futurabeigeB.jpg" alt="Producto">
+        <h3>Nike 97 futura beige</h3>
+        <p class="precio">$42.990</p>
+      </a>
+
+      <a href="producto.html" class="producto">
+        <img src="/Images/Nike97futuraplateadaA.jpg" alt="Producto">
+        <h3>Nike 97 futura PLATEADA</h3>
+        <p class="precio">$44.990</p>
+      </a>
+
+      <a href="producto.html" class="producto">
+        <img src="/images/nike90NEGRASA.jpg" alt="Producto">
+        <h3>Nike 90 NEGRAS</h3>
+        <p class="precio">$47.000</p>
+      </a>
+
+      <a href="producto.html" class="producto">
+        <img src="/Images/nike97futuranegraA.jpg" alt="Producto">
+        <h3>Nike 97 Futura NEGRAS</h3>
+        <p class="precio">$15.500</p>
+      </a>
+
+      <a href="producto.html" class="producto">
+        <img src="images/calzado5.jpg" alt="Producto">
+        <h3>Zapatillas Casual</h3>
+        <p class="precio">$13.400</p>
+      </a>
+      <a href="producto.html" class="producto">
+        <img src="images/calzado6.jpg" alt="Producto">
+        <h3>Zapatillas Altas</h3>
+        <p class="precio">$18.990</p>
+      </a>
+      <a href="producto.html" class="producto">
+        <img src="images/calzado7.jpg" alt="Producto">
+        <h3>Zapatillas Beige</h3>
+        <p class="precio">$11.200</p>
+      </a>
+      <a href="producto.html" class="producto">
+        <img src="images/calzado8.jpg" alt="Producto">
+        <h3>Zapatillas Skate</h3>
+        <p class="precio">$16.500</p>
+      </a>
+      <a href="producto.html" class="producto">
+        <img src="images/calzado9.jpg" alt="Producto">
+        <h3>Zapatillas Retro</h3>
+        <p class="precio">$13.999</p>
+      </a>
+      <a href="producto.html" class="producto">
+        <img src="images/calzado10.jpg" alt="Producto">
+        <h3>Zapatillas Futuristas</h3>
+        <p class="precio">$19.990</p>
+      </a>
+    </section>
+  </main>
+
+
+
+  <script>
+    // Script para el menú hamburguesa
+    document.getElementById("menu-toggle").addEventListener("click", function() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("hidden");
+    });
+  </script>
+
+
+
+<!-- Carrito flotante -->
+<div id="carrito" class="carrito-flotante">
+  <h3>Carrito (<span id="contador-carrito">0</span>)</h3>
+  <ul id="lista-carrito"></ul>
+</div>
+
+
+
+
+
+
+</body>
+<footer class="footer">
+  <div class="footer-content">
+    <p>© 2025 TR Exclusivo. Todos los derechos reservados.</p>
+    <p>Desarrollado por Camila Rivera Lawreniuk | <a href="mailto:haiquellawreniuk@gmail.com">haiquellawreniuk@gmail.com</a></p>
+  </div>
+</footer>
+</html>

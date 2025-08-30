@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TR Exclusivo - Calzado</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* --- Estilos para filtro de marcas --- */
+    .brand-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+      justify-content: flex-start;
+    }
+
+    .brand-btn {
+      padding: 6px 12px;
+      border: 1px solid #333;
+      background: #fff;
+      color: #333;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .brand-btn.active {
+      background: #333;
+      color: #fff;
+    }
+
+    /* --- Contenedor de productos --- */
+    .products-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 15px;
+    }
+
+    .product-card {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+      background: #fff;
+      border-radius: 10px;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product-card h3 {
+      font-size: 14px;
+      margin: 5px 0;
+      color: #000;
+    }
+
+    .product-card .precio {
+      font-size: 13px;
+      color: #000;
+    }
+
+    /* --- Header y footer --- */
+    header, footer {
+      width: 100%;
+    }
+
+    .titulo-seccion {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 20px 10px 10px 10px;
+    }
+
+    @media (min-width: 600px) {
+      .products-container {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <!-- Logo -->
+    <div class="logo">
+      <a href="../index.html">
+        <img src="../images/logo.jpg" alt="TR Exclusivo">
+      </a>
+    </div>
+
+    <!-- Carrito -->
+    <div class="carrito-icono">
+      <a href="../carrito.html" class="icono-carrito">
+        🛒
+        <span id="contador-carrito" class="contador-badge">0</span>
+      </a>
+    </div>
+
+    <!-- Menú -->
+    <div class="menu-container">
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+      <nav id="mobile-menu" class="hidden">
+        <ul>
+          <li><a href="../categorias/calzado.html">CALZADO</a></li>
+          <li><a href="../categorias/remeras.html">REMERAS</a></li>
+          <li><a href="../categorias/camperas.html">CAMPERAS</a></li>
+          <li><a href="../categorias/buzos.html">BUZOS</a></li>
+          <li><a href="../categorias/pantalones.html">PANTALONES</a></li>
+          <li><a href="../categorias/medias.html">MEDIAS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <style>
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 15px;
+      background-color: #000;
+      color: #fff;
+      position: relative;
+    }
+
+    /* Logo */
+    .logo img {
+      height: 50px;
+      object-fit: contain;
+    }
+
+    /* Carrito */
+    .carrito-icono {
+      text-align: center;
+      flex: 1;
+    }
+
+    .icono-carrito {
+      position: relative;
+      font-size: 24px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .contador-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 2px 6px;
+    }
+
+    /* Menú */
+    .menu-container {
+      text-align: right;
+    }
+
+    .menu-toggle {
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #mobile-menu {
+      position: absolute;
+      top: 60px;
+      right: 15px;
+      background: #000;
+      border-radius: 8px;
+      display: none;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    #mobile-menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #mobile-menu ul li a {
+      text-decoration: none;
+      display: block;
+      padding: 8px;
+      color: #fff;
+    }
+
+    /* Responsive: todo en una fila */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .carrito-icono {
+        order: 2;
+        margin: 10px 0;
+      }
+
+      .menu-container {
+        order: 3;
+      }
+
+      .logo {
+        order: 1;
+      }
+    }
+  </style>
+
+  <script>
+    // Menú hamburguesa
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.style.display = (mobileMenu.style.display === "flex") ? "none" : "flex";
+    });
+  </script>
+</header>
+
+
+<main>
+  <h2 class="titulo-seccion">Calzado</h2>
+
+  <!-- --- Filtro de marcas --- -->
+  <div class="brand-filter">
+    <button class="brand-btn active" data-brand="all">Todos</button>
+    <button class="brand-btn" data-brand="Nike">Nike</button>
+    <button class="brand-btn" data-brand="Adidas">Adidas</button>
+    <button class="brand-btn" data-brand="Vans">Vans</button>
+    <button class="brand-btn" data-brand="47 Street">47 Street</button>
+    <button class="brand-btn" data-brand="Jordan">Jordan</button>
+    <button class="brand-btn" data-brand="DC">DC</button>
+    <button class="brand-btn" data-brand="Ogiy">Ogiy</button>
+  </div>
+
+  <!-- --- Contenedor de productos --- -->
+  <div class="products-container">
+    <!-- Ejemplo de producto -->
+    <a href="../productos/nike97futurabeige.html" class="product-card" data-brand="Nike">
+      <img src="../images/Nike97futurabeigeA.jpg" alt="Nike 97 Futura Beige">
+      <h3>Nike 97 Futura Beige</h3>
+      <p class="precio">$42.990</p>
+    </a>
+
+    <a href="../productos/nike97futuraplateada.html" class="product-card" data-brand="Nike">
+      <img src="../images/Nike97futuraplateadaA.jpg" alt="Nike 97 Futura Plateada">
+      <h3>Nike 97 Futura Plateada</h3>
+      <p class="precio">$44.990</p>
+    </a>
+
+    <a href="../productos/adidasbadbunnyblancogris.html" class="product-card" data-brand="Adidas">
+      <img src="../images/adidasbadbunnyblancogrisA.jpg" alt="Adidas Bad Bunny Blanca con Gris">
+      <h3>Adidas Bad Bunny Blanca con Gris</h3>
+      <p class="precio">$49.990</p>
+    </a>
+
+    <a href="../productos/47streetblancas.html" class="product-card" data-brand="47 Street">
+      <img src="../images/47streetblancasA.jpg" alt="47 Street Blancas">
+      <h3>47 Street Blancas</h3>
+      <p class="precio">$16.990</p>
+    </a>
+
+    <!-- Agregá todos tus productos con el mismo formato -->
+  </div>
+</main>
+
+<script>
+  // --- Toggle menú móvil ---
+  document.getElementById("menu-toggle").addEventListener("click", function() {
+    const menu = document.getElementById("mobile-menu");
+    menu.classList.toggle("hidden");
+  });
+
+  // --- Filtrar por marcas ---
+  const brandBtns = document.querySelectorAll(".brand-btn");
+  const products = document.querySelectorAll(".product-card");
+
+  brandBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      brandBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const brand = btn.dataset.brand;
+      products.forEach(product => {
+        if (brand === "all" || product.dataset.brand === brand) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>© 2025 TR Exclusivo. Todos los derechos reservados.</p>
+    <p>Desarrollado por Camila Rivera Lawreniuk | <a href="mailto:haiquellawreniuk@gmail.com">haiquellawreniuk@gmail.com</a></p>
+  </div>
+</footer>
+
+
+
+
+ <script type="module">
+    import { supabase } from "./js/supabase.js";
+
+    // traer productos de la tabla
+    const { data, error } = await supabase
+      .from("productos")
+      .select("*");
+
+    if (error) {
+      console.error("Error trayendo productos:", error);
+    } else {
+      console.log("Productos desde Supabase:", data);
+    }
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
